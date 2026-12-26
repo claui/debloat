@@ -1,0 +1,21 @@
+Source: debloat
+Section: utils
+Priority: optional
+Maintainer: Claudia Pellegrino <clau@tiqua.de>
+Build-Depends: debhelper-compat (= 13), dh-exec, python3-myst-parser, python3-sphinx,
+ bats <!nocheck>, bats-assert <!nocheck>, jq <!nocheck>
+Standards-Version: 4.5.1
+Homepage: https://github.com/claui/debloat
+Vcs-Browser: https://github.com/claui/debloat
+Vcs-Git: https://github.com/claui/debloat.git
+Rules-Requires-Root: no
+
+Package: debloat
+Architecture: all
+Depends: ${misc:Depends}, jq, bats <!nocheck>, bats-assert <!nocheck>
+Description: Keep my phone's root filesystem free from bloat
+ debloat is an opinionated, topgrade-style sweep of regenerable junk on
+ Debian Bookworm (and PureOS Crimson) phones. With no arguments it runs
+ all enabled modules in a fixed order: Firefox ESR, GNOME Web, GNOME Maps,
+ GNOME Software, thumbnails, pip, Tracker (only with masked miners), and
+ the DejaDup local cache.

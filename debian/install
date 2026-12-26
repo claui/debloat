@@ -1,0 +1,9 @@
+#!/usr/bin/dh-exec
+
+# Library files and internal binstubs
+bin/* usr/share/debloat/bin/
+libexec/*.bash usr/share/debloat/libexec/
+libexec/modules/*.bash usr/share/debloat/libexec/modules/
+
+# External binstubs
+debian/local/binstub => usr/bin/debloat

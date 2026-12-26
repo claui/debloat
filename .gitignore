@@ -1,0 +1,9 @@
+/debian/.debhelper/generated/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/debloat/
+/debian/debloat.*.debhelper
+/debian/debloat.substvars
+/.pc/
+/build/
+*.log
