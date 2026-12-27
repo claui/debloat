@@ -1,7 +1,7 @@
 # pip download cache.
 
 # shellcheck source=libexec/helpers.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/helpers.bash"
+source "${BASH_SOURCE[0]%/*}/../helpers.bash"
 
 function __mod_pip_available {
   [[ -d "${__CACHE_DIR}/pip" ]]

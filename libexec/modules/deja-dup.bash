@@ -22,9 +22,9 @@
 # staging dirs from killed runs are purged too.
 
 # shellcheck source=libexec/helpers.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/helpers.bash"
+source "${BASH_SOURCE[0]%/*}/../helpers.bash"
 # shellcheck source=libexec/config.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/config.bash"
+source "${BASH_SOURCE[0]%/*}/../config.bash"
 
 __DEJA_DUP_MONITOR_SERVICE='app-org.gnome.DejaDup.Monitor@autostart.service'
 # Matches the real processes only, never this tool's own command line.

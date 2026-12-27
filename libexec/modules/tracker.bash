@@ -3,7 +3,7 @@
 # from the ad-hoc cache-tidy tool.
 
 # shellcheck source=libexec/helpers.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/helpers.bash"
+source "${BASH_SOURCE[0]%/*}/../helpers.bash"
 
 function __mod_tracker_available {
   [[ -d "${__CACHE_DIR}/tracker3" || -d "${__CACHE_DIR}/tracker" ]]

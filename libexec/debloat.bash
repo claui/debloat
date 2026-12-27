@@ -1,13 +1,13 @@
 # shellcheck source=libexec/constants.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/constants.bash"
+source "${BASH_SOURCE[0]%/*}/constants.bash"
 # shellcheck source=libexec/helpers.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/helpers.bash"
+source "${BASH_SOURCE[0]%/*}/helpers.bash"
 # shellcheck source=libexec/config.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/config.bash"
+source "${BASH_SOURCE[0]%/*}/config.bash"
 # shellcheck source=libexec/options.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/options.bash"
+source "${BASH_SOURCE[0]%/*}/options.bash"
 # shellcheck source=libexec/modules.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/modules.bash"
+source "${BASH_SOURCE[0]%/*}/modules.bash"
 
 function __debloat {
   parse_options "$@"

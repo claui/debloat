@@ -2,7 +2,7 @@
 # use).
 
 # shellcheck source=libexec/helpers.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/helpers.bash"
+source "${BASH_SOURCE[0]%/*}/../helpers.bash"
 
 function __mod_gnome_software_available {
   [[ -d "${__CACHE_DIR}/gnome-software" ]]

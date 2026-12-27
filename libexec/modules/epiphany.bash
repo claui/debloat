@@ -1,7 +1,7 @@
 # GNOME Web (epiphany) cache.
 
 # shellcheck source=libexec/helpers.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/helpers.bash"
+source "${BASH_SOURCE[0]%/*}/../helpers.bash"
 
 function __mod_epiphany_available {
   [[ -d "${__CACHE_DIR}/epiphany" ]]

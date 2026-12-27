@@ -1,19 +1,30 @@
 # shellcheck source=libexec/helpers.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/helpers.bash"
+source "${BASH_SOURCE[0]%/*}/helpers.bash"
 # shellcheck source=libexec/config.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/config.bash"
+source "${BASH_SOURCE[0]%/*}/config.bash"
 
 # Module contract (libexec/modules/<name>.bash, independently sourcable):
 #   __mod_<name>_available  gate: 0 iff the target bloat is present
 #   __mod_<name>_run        0 = cleaned, 3 = skipped for safety, else failure
 # Dashes in module names become underscores in function names.
+#
+# All libexec files locate their siblings via ${BASH_SOURCE[0]%/*}, so they
+# must be sourced through a path containing a slash (./foo.bash,
+# libexec/foo.bash, or an absolute path). Bare-name sourcing from the file's
+# own directory (source foo.bash) is NOT supported: the expansion degenerates
+# and the sibling sources fail with "Not a directory".
+
+# Absolutized at source time: __load_modules runs later, when the cwd may
+# have changed (bin/debloat popd's before calling __debloat). Exported so the
+# exported __load_modules also works in child shells.
+__MODULES_DIR="$(CDPATH='' cd -- "${BASH_SOURCE[0]%/*}/modules" && pwd)"
+export __MODULES_DIR
 
 function __load_modules {
-  local mod dir
-  dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/modules" && pwd)"
+  local mod
   for mod in "${__MODULES[@]}"; do
     # shellcheck source=libexec/modules/firefox.bash
-    source "${dir}/${mod}.bash"
+    source "${__MODULES_DIR}/${mod}.bash"
   done
 }
 

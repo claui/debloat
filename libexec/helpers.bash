@@ -1,5 +1,5 @@
 # shellcheck source=libexec/constants.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/constants.bash"
+source "${BASH_SOURCE[0]%/*}/constants.bash"
 
 function __log {
   printf '%s %s\n' "$(date +%H:%M:%S)" "$*"

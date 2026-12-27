@@ -2,7 +2,7 @@
 # ~/.mozilla — NOT here — so nothing gets logged out.
 
 # shellcheck source=libexec/helpers.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/helpers.bash"
+source "${BASH_SOURCE[0]%/*}/../helpers.bash"
 
 function __mod_firefox_available {
   [[ -d "${__CACHE_DIR}/mozilla" ]]

@@ -1,7 +1,7 @@
 # shellcheck source=libexec/version.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/version.bash"
+source "${BASH_SOURCE[0]%/*}/version.bash"
 # shellcheck source=libexec/helpers.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/helpers.bash"
+source "${BASH_SOURCE[0]%/*}/helpers.bash"
 
 __ONLY=''
 __WITHOUT=''

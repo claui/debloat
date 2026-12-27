@@ -1,5 +1,5 @@
 # shellcheck source=libexec/helpers.bash
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/helpers.bash"
+source "${BASH_SOURCE[0]%/*}/helpers.bash"
 
 # Normalized config JSON; '{}' when no config file exists.
 if [[ -z "${__CONFIG_JSON:-}" ]]; then
